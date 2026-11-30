@@ -26,3 +26,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node tests/course/r18-t045.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r18-t045-results
+          path: work/R18-T045/results.json

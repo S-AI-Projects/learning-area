@@ -72,7 +72,9 @@ async function openFreshPage(baseUrl, configureContext = () => {}) {
 }
 
 function record(name, expected, actual) {
-  results.checks.push({ name, expected, actual, passed: JSON.stringify(expected) === JSON.stringify(actual) });
+  const check = { name, expected, actual, passed: JSON.stringify(expected) === JSON.stringify(actual) };
+  results.checks.push(check);
+  console.log(JSON.stringify(check));
   assert.deepEqual(actual, expected, name);
 }
 
