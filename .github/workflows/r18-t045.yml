@@ -1,6 +1,8 @@
 name: R18-T045 Canvas browser check
 
 on:
+  push:
+    branches: [R18-T045]
   pull_request:
     branches: [main]
     paths:
