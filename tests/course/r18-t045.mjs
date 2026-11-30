@@ -147,6 +147,12 @@ try {
     const interactionText = await supported.page.locator("#interaction-status").textContent();
     record("Canvas click interaction", "Changed one ball’s color.", interactionText);
     await supported.page.setViewportSize({ width: 800, height: 600 });
+    await supported.page.waitForFunction(
+      () => window.innerWidth === 800 && window.innerHeight === 600 &&
+        document.querySelector("canvas").width === 800 && document.querySelector("canvas").height === 600,
+      null,
+      { timeout: 5_000 },
+    );
     const resized = await supported.page.locator("canvas").evaluate((canvas) => ({
       width: canvas.width,
       height: canvas.height,
